@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './admin.css';
 import { translations } from './admin_i18n.js';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 
 export default function AdminPortal() {
   const [token, setToken] = useState(localStorage.getItem('arogya_admin_token') || '');

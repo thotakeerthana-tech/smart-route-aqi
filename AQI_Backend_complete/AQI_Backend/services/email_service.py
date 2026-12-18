@@ -25,7 +25,7 @@ def send_admin_invitation_email(recipient_email: str, role: str, invite_token: s
     # Strip spaces from 16-character Google App Passwords (e.g., 'cwao irxj nnep aruc' -> 'cwaoirxjnneparuc')
     smtp_password = os.getenv("SMTP_PASSWORD", "").replace(" ", "").strip()
     from_email = os.getenv("SMTP_FROM_EMAIL", smtp_user).strip() or smtp_user
-    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5174").strip()
+    frontend_url = os.getenv("FRONTEND_URL", "https://smart-route-aqi1.onrender.com").strip()
 
     invite_link = f"{frontend_url}/admin?invite={invite_token}"
 

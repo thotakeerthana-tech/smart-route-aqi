@@ -11,7 +11,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'ml-IN', name: 'Malayalam', nativeName: 'മലയാളം' },
 ];
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 
 // Backend language_code can be empty/short ("te"), so always resolve to the full code the UI uses.
 const CODE_BY_NAME = {

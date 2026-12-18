@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 const OSRM = 'https://router.project-osrm.org/route/v1/driving';
 
 const isNum = (v) => Number.isFinite(Number(v));

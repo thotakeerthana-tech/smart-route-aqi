@@ -5,7 +5,7 @@ import { buildTrip } from './TripShare';
 import { townsAlong } from '../utils/towns';
 import { sampleRoutePoints } from '../utils/hospitals';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 
 const UI = {
   'en-IN': ['Trip Assistant', 'Ask about your journey', 'Send', ['How long is my trip?', 'Which places will I pass?', 'Is the air safe for me?', 'Hospitals on the way?', 'Tourist places on the way?']],

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { DashboardView } from './components/DashboardView';
 import { useLanguage } from './context/LanguageContext';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 const headers = () => {
   const token = localStorage.getItem('arogya_access_token');
   return token ? { Authorization: `Bearer ${token}` } : {};

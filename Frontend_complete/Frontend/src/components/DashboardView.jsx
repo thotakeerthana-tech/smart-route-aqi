@@ -8,7 +8,7 @@ import { FeedbackPage } from './FeedbackPage';
 import { analyzeTimingAndExposure } from '../utils/timingExposure';
 import '../user_portal.css';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 
 /* ── 24-Hour Forecast Area Chart ─────────────────────────────────────────── */
 function ForecastAreaChart({ data }) {
