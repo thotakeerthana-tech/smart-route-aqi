@@ -8,7 +8,7 @@ import AdminPortal from './admin/AdminPortal.jsx';
 
 
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000'|| 'https://smart-route-aqi3.onrender.com';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 const headers = () => localStorage.getItem('arogya_access_token') ? { Authorization: `Bearer ${localStorage.getItem('arogya_access_token')}` } : {};
 const tone = aqi => aqi <= 50 ? 'good' : aqi <= 100 ? 'moderate' : aqi <= 150 ? 'warning' : 'danger';
 const label = aqi => aqi <= 50 ? 'Good' : aqi <= 100 ? 'Moderate' : aqi <= 150 ? 'Sensitive groups' : 'Unhealthy';

@@ -3,7 +3,7 @@ import { TileLayer, Polyline, Marker, Popup, Tooltip, useMap } from 'react-leafl
 import L from 'leaflet';
 import { useLanguage } from '../context/LanguageContext';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000' : 'https://smart-route-aqi3.onrender.com');
 const CACHE_MS = 3 * 60 * 1000;
 
 export const LEVEL_COLOR = { light: '#10b981', moderate: '#f59e0b', heavy: '#ef4444' };
